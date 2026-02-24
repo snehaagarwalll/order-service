@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/orders")
 @RequiredArgsConstructor
@@ -29,6 +30,9 @@ public class OrderController {
                 .toString();
 
         Order order = orderService.createOrder(email, request);
+
+        System.out.println("REQUEST OBJECT: " + request);
+        System.out.println("ITEMS LIST: " + request.getItems());
 
         return ResponseEntity.ok(
                 ApiResponse.<Order>builder()
