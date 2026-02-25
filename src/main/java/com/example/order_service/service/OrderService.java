@@ -17,6 +17,10 @@ public class OrderService {
 
     public Order createOrder(String customerEmail, CreateOrderRequest request) {
 
+        if (request.getItems() == null || request.getItems().isEmpty()) {
+            throw new InvalidOrderOperationException("Order must contain at least one item");
+        }
+
         double total = request.getItems().stream()
                 .mapToDouble(item -> item.getPrice() * item.getQuantity())
                 .sum();
