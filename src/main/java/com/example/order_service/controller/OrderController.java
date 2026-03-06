@@ -6,6 +6,7 @@ import com.example.order_service.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,9 +31,6 @@ public class OrderController {
                 .toString();
 
         Order order = orderService.createOrder(email, request);
-
-        System.out.println("REQUEST OBJECT: " + request);
-        System.out.println("ITEMS LIST: " + request.getItems());
 
         return ResponseEntity.ok(
                 ApiResponse.<Order>builder()
@@ -63,6 +61,7 @@ public class OrderController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('SELLER','ADMIN')")
     @PutMapping("/{orderId}/status")
     public ResponseEntity<ApiResponse<Order>> updateStatus(
             @PathVariable Long orderId,

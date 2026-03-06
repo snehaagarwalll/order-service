@@ -19,7 +19,7 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long customerId; // from identity-service
+    private Long customerId;
 
     private Double totalAmount;
 
@@ -28,7 +28,7 @@ public class Order {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<com.example.order_service.model.OrderItem> items;
 
     public void setItems(List<OrderItem> items) {
